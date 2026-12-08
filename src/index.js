@@ -213,10 +213,12 @@ function main(opts) {
   return middleware;
 }
 
-// this is kept only for compatibility with the code relying on older version
-main.promClient = promClient;
-
-main.normalizePath = normalizePath;
-main.normalizeStatusCode = normalizeStatusCode;
-main.clusterMetrics = clusterMetrics;
 module.exports = main;
+
+// assigned on module.exports so that Node can detect them as named ESM exports
+// promClient is kept only for compatibility with the code relying on older version
+module.exports.promClient = promClient;
+
+module.exports.normalizePath = normalizePath;
+module.exports.normalizeStatusCode = normalizeStatusCode;
+module.exports.clusterMetrics = clusterMetrics;
