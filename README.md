@@ -42,6 +42,26 @@ The order in which the routes are registered is important, since
 You can use this to your advantage to bypass some of the routes.
 See the example below.
 
+### Serve metrics on a separate Express app
+
+To serve metrics on a separate port in the same Node.js process, pass a second Express app instance as `metricsApp`. Set `autoregister: false` so the bundle does not register its `/metrics` handler on the instrumented app. Request metrics are still recorded there.
+
+```javascript
+const express = require("express");
+const promBundle = require("express-prom-bundle");
+
+const app = express();
+const metricsApp = express();
+
+app.use(promBundle({autoregister: false, metricsApp}));
+app.get("/hello", (req, res) => res.send("ok"));
+
+app.listen(3000, "127.0.0.1");
+metricsApp.listen(3001, "127.0.0.1");
+```
+
+Send a request to `http://127.0.0.1:3000/hello`, then view the metrics at `http://127.0.0.1:3001/metrics`. In this example, port `3000` has no `/metrics` route.
+
 ## Options
 
 Which labels to include in `http_request_duration_seconds` metric:
